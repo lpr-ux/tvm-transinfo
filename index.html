@@ -1,0 +1,87 @@
+#387000<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TVM TransInfo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; background: #eef2f7; margin:0; padding:0; }
+    header { background: #1e40af; color: white; padding: 15px; text-align: center; }
+    .container { padding: 20px; max-width: 900px; margin:auto; }
+    .card { background:white; padding:20px; margin-bottom:20px; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.1);}
+    h2 { color: #1e40af; }
+    select, button { width:100%; padding:10px; margin:8px 0; border-radius:5px; border:1px solid #ccc; font-size:16px; }
+    button { background:#1e40af; color:white; border:none; cursor:pointer; }
+    button:hover { background:#16308f; }
+    #result { margin-top:15px; font-weight:bold; color:#111; }
+    footer { background:#1e40af; color:white; text-align:center; padding:10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TVM TransInfo</h1>
+  <p>Prototype – Know transport options in Thiruvananthapuram</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>🚍 Find Transport</h2>
+    <label>From:</label>
+    <select id="from">
+      <option value="">Select place</option>
+      <option>East Fort</option>
+      <option>Thampanoor</option>
+      <option>Technopark</option>
+      <option>Kazhakkoottam</option>
+      <option>Airport</option>
+    </select>
+    <label>To:</label>
+    <select id="to">
+      <option value="">Select place</option>
+      <option>East Fort</option>
+      <option>Thampanoor</option>
+      <option>Technopark</option>
+      <option>Kazhakkoottam</option>
+      <option>Airport</option>
+    </select>
+    <button onclick="findTransport()">Show Transport Options</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>🚌 Available Transport Modes in TVM</h2>
+    <ul>
+      <li>KSRTC City & Fast Passenger Buses</li>
+      <li>Electric City Buses</li>
+      <li>Auto-rickshaws</li>
+      <li>Taxi services (Uber / Ola)</li>
+      <li>Railway & Airport connectivity</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <p>Prototype – TVM TransInfo</p>
+</footer>
+
+<script>
+function findTransport() {
+  const from = document.getElementById('from').value;
+  const to = document.getElementById('to').value;
+  const result = document.getElementById('result');
+
+  if (from === '' || to === '') { result.innerText='Please select both places.'; return; }
+  if (from === to) { result.innerText='Source and destination are the same.'; return; }
+
+  let message = `Recommended transport from ${from} to ${to}:\n`;
+  if (from === 'Airport' || to === 'Airport') message += '- Airport Bus\n- Taxi / Auto';
+  else if (from === 'Technopark' || to === 'Technopark') message += '- City Bus (Frequent)\n- Auto / Taxi';
+  else message += '- KSRTC City Bus\n- Auto-rickshaw';
+
+  result.innerText = message;
+}
+</script>
+
+</body>
+</html>
